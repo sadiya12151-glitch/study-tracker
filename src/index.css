@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: 'Playfair Display', 'Noto Serif Bengali', Georgia, serif;
+    --font-display: 'Playfair Display', 'Noto Serif Bengali', Georgia, serif;
+    --font-body: 'Lora', 'Noto Serif Bengali', 'Hind Siliguri', Georgia, serif;
+    --font-ui: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #f3e8d3;
+    color: #3b1812;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1, h2, h3, h4, .font-display, .font-editorial {
+    font-family: var(--font-serif);
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  button, input, select {
+    font-family: var(--font-ui);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luminous Liquid-Light Cream, Champagne Gold & Rose-Maroon Water Caustic Backdrop */
+.atelier-water-bg {
+  background-color: #f2e6cf;
+  background-image:
+    radial-gradient(46% 42% at 12% 18%, rgba(255, 252, 244, 0.96) 0%, rgba(255, 252, 244, 0) 70%),
+    radial-gradient(42% 40% at 88% 12%, rgba(226, 172, 68, 0.34) 0%, rgba(226, 172, 68, 0) 68%),
+    radial-gradient(38% 44% at 24% 62%, rgba(146, 34, 46, 0.16) 0%, rgba(146, 34, 46, 0) 72%),
+    radial-gradient(46% 46% at 82% 78%, rgba(132, 28, 38, 0.18) 0%, rgba(132, 28, 38, 0) 70%),
+    radial-gradient(50% 44% at 48% 42%, rgba(236, 194, 110, 0.28) 0%, rgba(236, 194, 110, 0) 72%),
+    linear-gradient(142deg, #faf3e4 0%, #ede0c6 48%, #f6ebd6 100%);
+  background-attachment: fixed;
+}
+
+/* Gold-Foil Fading Divider */
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(182, 134, 44, 0) 0%,
+    rgba(182, 134, 44, 0.45) 20%,
+    rgba(182, 134, 44, 0.55) 50%,
+    rgba(182, 134, 44, 0.45) 80%,
+    rgba(182, 134, 44, 0) 100%
+  );
+}
+
+/* Luxury Liquid-Glass ("Water") Card Boxes */
+.glass-box {
+  position: relative;
+  background: linear-gradient(
+    152deg,
+    rgba(255, 253, 250, 0.72) 0%,
+    rgba(249, 240, 224, 0.46) 50%,
+    rgba(255, 251, 243, 0.70) 100%
+  );
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 0 0 1px rgba(182, 134, 44, 0.22),
+    inset 0 2px 2px rgba(255, 255, 255, 0.96),
+    inset 0 -5px 14px rgba(206, 168, 104, 0.16),
+    0 20px 48px -14px rgba(59, 24, 18, 0.16),
+    0 4px 14px -2px rgba(182, 134, 44, 0.10);
+}
+
+/* Specular top-bevel liquid sheen inside glass cards */
+.glass-box::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 90px;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-box > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-box-gold {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(254, 244, 214, 0.76) 0%,
+    rgba(246, 224, 166, 0.50) 54%,
+    rgba(254, 247, 224, 0.76) 100%
+  );
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(255, 251, 236, 0.94);
+  box-shadow:
+    0 0 0 1px rgba(182, 134, 44, 0.36),
+    inset 0 2px 2px rgba(255, 255, 255, 0.96),
+    inset 0 -4px 12px rgba(182, 134, 44, 0.18),
+    0 16px 38px -10px rgba(164, 116, 27, 0.26);
+}
+
+.glass-input {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 249, 0.76) 0%,
+    rgba(246, 236, 218, 0.58) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 0 0 1px rgba(182, 134, 44, 0.20),
+    inset 0 1.5px 3px rgba(59, 24, 18, 0.08);
+}
+
+/* Luxury Liquid Glass ("Water + Gold-Rim Crystal") Button System */
+.btn-water {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  backdrop-filter: blur(18px) saturate(185%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+/* Upper curved water meniscus specular reflection */
+.btn-water::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px 5px auto 5px;
+  height: 48%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(255, 255, 255, 0.20) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Bottom liquid caustic light refraction arc */
+.btn-water::after {
+  content: "";
+  position: absolute;
+  inset: auto 10% 1px 10%;
+  height: 42%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0) 74%
+  );
+  opacity: 0.58;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-water > * {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-water:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.btn-water:hover::after {
+  opacity: 0.94;
+}
+
+.btn-water:active {
+  transform: translateY(0) scale(0.955);
+}
+
+/* Crystal Cream Water Droplet */
+.btn-water-cream {
+  color: #3b1812;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 250, 0.78) 0%,
+    rgba(244, 232, 211, 0.44) 52%,
+    rgba(255, 249, 238, 0.74) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow:
+    0 0 0 1px rgba(182, 134, 44, 0.20),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96),
+    inset 0 -2px 5px rgba(164, 126, 82, 0.14),
+    0 6px 16px -4px rgba(59, 24, 18, 0.14),
+    0 2px 4px rgba(59, 24, 18, 0.05);
+}
+
+.btn-water-cream:hover {
+  box-shadow:
+    0 0 0 1px rgba(182, 134, 44, 0.32),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 6px rgba(164, 126, 82, 0.18),
+    0 10px 22px -5px rgba(59, 24, 18, 0.18),
+    0 3px 6px rgba(59, 24, 18, 0.07);
+}
+
+/* Royal Ruby-Maroon Liquid Crystal */
+.btn-water-maroon {
+  color: #faf6ee;
+  background: linear-gradient(
+    180deg,
+    rgba(164, 42, 54, 0.85) 0%,
+    rgba(116, 20, 30, 0.90) 54%,
+    rgba(94, 14, 22, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 228, 224, 0.40);
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 90, 0.28),
+    inset 0 1.5px 1px rgba(255, 238, 238, 0.48),
+    inset 0 -3px 7px rgba(218, 152, 92, 0.26),
+    0 8px 22px -4px rgba(92, 18, 25, 0.48),
+    0 2px 6px rgba(45, 10, 14, 0.18);
+}
+
+.btn-water-maroon::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 240, 240, 0.44) 0%,
+    rgba(255, 230, 230, 0.12) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.btn-water-maroon::after {
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(244, 198, 140, 0.42) 0%,
+    rgba(244, 198, 140, 0) 74%
+  );
+}
+
+.btn-water-maroon:hover {
+  box-shadow:
+    0 0 0 1px rgba(229, 186, 99, 0.45),
+    inset 0 1.5px 1px rgba(255, 242, 242, 0.56),
+    inset 0 -3px 8px rgba(229, 176, 112, 0.36),
+    0 12px 26px -4px rgba(92, 18, 25, 0.56),
+    0 3px 8px rgba(45, 10, 14, 0.22);
+}
+
+/* Champagne 24K Gold Liquid Droplet */
+.btn-water-gold {
+  color: #3b1812;
+  background: linear-gradient(
+    180deg,
+    rgba(254, 236, 184, 0.82) 0%,
+    rgba(226, 176, 70, 0.64) 55%,
+    rgba(244, 210, 130, 0.80) 100%
+  );
+  border: 1px solid rgba(255, 250, 232, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(182, 134, 44, 0.36),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94),
+    inset 0 -2px 6px rgba(148, 100, 18, 0.22),
+    0 7px 18px -4px rgba(164, 116, 27, 0.32),
+    0 2px 4px rgba(59, 24, 18, 0.08);
+}
+
+.btn-water-gold:hover {
+  box-shadow:
+    0 0 0 1px rgba(182, 134, 44, 0.50),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 7px rgba(148, 100, 18, 0.26),
+    0 10px 24px -4px rgba(164, 116, 27, 0.42),
+    0 3px 6px rgba(59, 24, 18, 0.10);
+}
+
+/* Burnished Amber-Gold Liquid Crystal (Finished State) */
+.btn-water-gold-solid {
+  color: #fffdf8;
+  background: linear-gradient(
+    180deg,
+    rgba(204, 148, 38, 0.88) 0%,
+    rgba(162, 108, 16, 0.92) 56%,
+    rgba(142, 92, 12, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 240, 198, 0.54);
+  box-shadow:
+    0 0 0 1px rgba(146, 98, 16, 0.36),
+    inset 0 1.5px 1px rgba(255, 250, 230, 0.54),
+    inset 0 -3px 6px rgba(255, 224, 148, 0.28),
+    0 7px 18px -4px rgba(146, 98, 16, 0.42);
+}
+
+.btn-water-gold-solid::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 250, 232, 0.48) 0%,
+    rgba(255, 245, 210, 0.12) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* Rose-Ruby Translucent Crystal */
+.btn-water-rose {
+  color: #7a1c24;
+  background: linear-gradient(
+    180deg,
+    rgba(254, 238, 240, 0.86) 0%,
+    rgba(242, 204, 210, 0.60) 54%,
+    rgba(252, 230, 234, 0.80) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow:
+    0 0 0 1px rgba(162, 54, 66, 0.28),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+    inset 0 -2px 5px rgba(122, 28, 36, 0.14),
+    0 6px 16px -4px rgba(122, 28, 36, 0.22);
+}
+
+/* Frosted Liquid Segmented Track */
+.water-segment-track {
+  background: linear-gradient(
+    180deg,
+    rgba(222, 206, 178, 0.46) 0%,
+    rgba(238, 226, 204, 0.66) 100%
+  );
+  backdrop-filter: blur(14px) saturate(155%);
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  box-shadow:
+    0 0 0 1px rgba(182, 134, 44, 0.18),
+    inset 0 2px 5px rgba(59, 24, 18, 0.10),
+    0 2px 6px rgba(255, 255, 255, 0.65);
+}
