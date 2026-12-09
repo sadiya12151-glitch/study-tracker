@@ -40,7 +40,7 @@ export function CongratsModal({
         initial={{ opacity: 0, scale: 0.94, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className="glass-box-gold rounded-[28px] w-full max-w-md max-h-[92vh] overflow-y-auto relative"
+        className="glass-box-gold rounded-[28px] w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain relative"
       >
         <div className="px-6 pt-4 flex items-center justify-between">
           <div className="font-mono text-xs font-semibold tracking-[0.14em] text-[#9E6E16] uppercase">

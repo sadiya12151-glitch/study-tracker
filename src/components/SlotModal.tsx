@@ -77,7 +77,7 @@ export function SlotModal({ language, initialSlot, onClose, onSave }: SlotModalP
         initial={{ opacity: 0, scale: 0.96, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className="glass-box rounded-[28px] w-full max-w-lg overflow-hidden"
+        className="glass-box rounded-[28px] w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain"
       >
         <div className="px-6 py-4 border-b border-[#D6C19D]/45 flex items-center justify-between">
           <h2 id="slot-modal-title" className="font-editorial text-xl font-semibold text-[#3B1812]">

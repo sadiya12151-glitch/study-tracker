@@ -286,10 +286,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen atelier-water-bg text-[#3B1812] flex flex-col">
+    <div className="min-h-[100dvh] atelier-water-bg text-[#3B1812] flex flex-col overflow-x-clip">
       {/* iPhone-style Frosted Liquid-Maroon Header */}
       <header className="bg-[#4B0F16]/88 backdrop-blur-2xl border-b border-[#D4AF5A]/40 sticky top-0 z-30 shadow-[inset_0_-1px_0_rgba(255,236,198,0.18),0_8px_28px_-6px_rgba(45,12,15,0.34)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
           <div className="flex items-center gap-3 min-w-0">
             <svg
               className="w-7 h-7 shrink-0"
@@ -313,7 +313,7 @@ export default function App() {
             </span>
           </div>
 
-          <div className="shrink-0">
+          <div className="hidden md:block shrink-0">
             <button
               type="button"
               onClick={() => {

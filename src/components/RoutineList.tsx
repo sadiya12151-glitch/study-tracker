@@ -73,17 +73,29 @@ export function RoutineList({
       {/* Main Routine Liquid-Glass Box */}
       <div className="glass-box rounded-[24px] overflow-hidden">
         {/* Header & Liquid Glass Segmented Filter */}
-        <div className="px-6 py-4 border-b border-[#D6C19D]/45 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="font-editorial text-[22px] font-semibold text-[#3B1812] leading-tight">
-              {t.routineHeading}
-            </h2>
-            <p className="text-xs italic text-[#6E4A40] mt-0.5 tabular-nums">
-              {doneCount} / {sortedSlots.length} {t.tasksDone} · {completionPercent}% {t.completedOut100}
-            </p>
+        <div className="px-5 sm:px-6 py-4 border-b border-[#D6C19D]/45 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center justify-between gap-3 w-full sm:w-auto">
+            <div>
+              <h2 className="font-editorial text-[22px] font-semibold text-[#3B1812] leading-tight">
+                {t.routineHeading}
+              </h2>
+              <p className="text-xs italic text-[#6E4A40] mt-0.5 tabular-nums">
+                {doneCount} / {sortedSlots.length} {t.tasksDone} · {completionPercent}% {t.completedOut100}
+              </p>
+            </div>
+            {sortedSlots.length > 0 && (
+              <button
+                type="button"
+                onClick={onAddSlot}
+                className="md:hidden btn-water btn-water-gold inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-semibold rounded-full whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>{t.addSlotBtn}</span>
+              </button>
+            )}
           </div>
 
-          <div className="water-segment-track flex items-center gap-1 p-1 rounded-full">
+          <div className="water-segment-track flex items-center gap-1 p-1 rounded-full max-w-full overflow-x-auto">
             <button
               type="button"
               onClick={() => setFilter('all')}
@@ -235,7 +247,7 @@ export function RoutineList({
                     </div>
 
                     {/* Right: Liquid Glass Pill Action Buttons */}
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                       {!isDone && (
                         <button
                           type="button"
